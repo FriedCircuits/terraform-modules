@@ -42,6 +42,7 @@ locals {
       # `disk_ssd = false` would be silently discarded in favour of the default.
       disk_ssd             = try(inst.disk_ssd, null) != null ? inst.disk_ssd : var.default_disk_ssd
       disk_discard         = try(inst.disk_discard, null) != null ? inst.disk_discard : var.default_disk_discard
+      disk_iothread        = try(inst.disk_iothread, null) != null ? inst.disk_iothread : var.default_disk_iothread
       skip_iso_download    = local.instance_iso_settings[key].skip
       existing_iso_file_id = local.instance_iso_settings[key].iso_file_id
       vm_specs             = try(inst.vm_specs, null) != null ? inst.vm_specs : var.default_vm_specs
@@ -114,6 +115,7 @@ module "proxmox_vm" {
   disk_interface    = each.value.disk_interface
   disk_ssd          = each.value.disk_ssd
   disk_discard      = each.value.disk_discard
+  disk_iothread     = each.value.disk_iothread
   iso_download      = each.value.iso_download
   iso_file_id       = each.value.iso_file_id
   network           = each.value.proxmox_network
