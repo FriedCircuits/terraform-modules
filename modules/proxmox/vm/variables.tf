@@ -86,9 +86,15 @@ variable "disk_discard" {
 }
 
 variable "disk_ssd" {
-  description = "Whether to flag the disk as SSD."
+  description = "Whether to flag the disk as SSD. Proxmox has no such option for virtio disks."
   type        = bool
   default     = true
+}
+
+variable "disk_iothread" {
+  description = "Whether to give the VM disk its own I/O thread. Null keeps the provider's default (off). Changing it restarts the VM."
+  type        = bool
+  default     = null
 }
 
 variable "additional_disks" {

@@ -9,6 +9,9 @@ variable "instances" {
     iso_storage          = optional(string)
     disk_storage         = optional(string)
     disk_interface       = optional(string)
+    disk_ssd             = optional(bool)
+    disk_discard         = optional(string)
+    disk_iothread        = optional(bool)
     skip_iso_download    = optional(bool)
     existing_iso_file_id = optional(string)
     vm_specs = optional(object({
@@ -143,6 +146,12 @@ variable "default_disk_discard" {
   description = "Discard/TRIM mode for the primary VM disk (\"on\" or \"ignore\"). Overridable per instance via `disk_discard`."
   type        = string
   default     = "on"
+}
+
+variable "default_disk_iothread" {
+  description = "Whether the primary VM disk gets its own I/O thread. Null keeps the provider's default (off). Changing it restarts the VM. Overridable per instance via `disk_iothread`."
+  type        = bool
+  default     = null
 }
 
 variable "default_iso_storage" {

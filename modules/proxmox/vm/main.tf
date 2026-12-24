@@ -107,6 +107,7 @@ resource "proxmox_virtual_environment_vm" "this" {
     size         = var.vm_specs.disk_size_gb
     discard      = var.disk_discard
     ssd          = var.disk_ssd
+    iothread     = var.disk_iothread
   }
 
   dynamic "disk" {
